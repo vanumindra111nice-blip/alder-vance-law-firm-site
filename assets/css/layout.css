@@ -544,6 +544,7 @@
 
 .footer-heading {
   font-family: var(--font-body);
+  font-size: var(--font-size-h6);
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-eyebrow);
@@ -575,6 +576,7 @@
   gap: 0.75rem;
   color: var(--color-text-light-muted);
   font-size: 0.9375rem;
+  overflow-wrap: anywhere;
 }
 
 .footer-contact-list strong {

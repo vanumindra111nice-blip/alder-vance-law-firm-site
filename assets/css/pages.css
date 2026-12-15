@@ -2172,6 +2172,7 @@
   border-top: 1px solid var(--color-border-dark);
   font-size: var(--font-size-small);
   color: var(--color-text-light-muted);
+  overflow-wrap: anywhere;
 }
 
 .footer-form-aside__details strong {
@@ -2786,44 +2787,4 @@
   .blog-card {
     transition: none;
   }
-}
-
-/* Consistent typography across inner pages */
-body.inner-page h1 {
-  font-size: var(--font-size-h1-inner) !important;
-}
-
-body.inner-page h2 {
-  font-size: var(--font-size-h2) !important;
-}
-
-body.inner-page h3 {
-  font-size: var(--font-size-h3) !important;
-}
-
-body.inner-page h4 {
-  font-size: var(--font-size-h4) !important;
-}
-
-body.inner-page h5 {
-  font-size: var(--font-size-h5) !important;
-}
-
-body.inner-page h6 {
-  font-size: var(--font-size-h6) !important;
-}
-
-body.inner-page p {
-  font-size: var(--font-size-body) !important;
-}
-
-body.inner-page .btn,
-body.inner-page .btn-banner-unique,
-body.inner-page .btn-banner-outline-unique,
-body.inner-page .blog-card__btn,
-body.inner-page .blog-more-btn,
-body.inner-page .page-btn,
-body.inner-page .faq-trigger,
-body.inner-page .text-link {
-  font-size: var(--button-font-size) !important;
 }

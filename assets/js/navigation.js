@@ -37,55 +37,86 @@
     }
   });
 
+  /* Active Navigation Link Highlight (including Home on index.html) */
+  function markActiveNavLinks() {
+    const rawPage = (window.location.pathname || '').split('/').pop();
+    const pageAlias = {
+      'blog-single.html': 'blog.html',
+      'practice-area-single.html': 'practice-areas.html',
+    };
+    const currentPage = pageAlias[rawPage] || (!rawPage ? 'index.html' : rawPage);
+    document.querySelectorAll('.main-nav .nav-link, .mobile-drawer__link').forEach(function (link) {
+      const href = (link.getAttribute('href') || '').split('#')[0].split('/').pop();
+      if (href === currentPage) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  window.syncActiveNavLinks = markActiveNavLinks;
+  markActiveNavLinks();
+
+  /* Mobile Drawer (Delegated so dynamically synced headers stay interactive) */
+  function getDrawerParts() {
+    return {
+      openBtn: document.querySelector('.mobile-menu-toggle'),
+      closeBtn: document.querySelector('.mobile-drawer__close'),
+      drawer: document.getElementById('mobile-drawer'),
+    };
+  }
+
+  function openDrawer() {
+    const parts = getDrawerParts();
+    if (!parts.drawer) return;
+    parts.drawer.classList.add('is-open');
+    parts.drawer.setAttribute('aria-hidden', 'false');
+    if (parts.openBtn) parts.openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    if (parts.closeBtn) parts.closeBtn.focus();
+  }
+
+  function closeDrawer() {
+    const parts = getDrawerParts();
+    if (!parts.drawer) return;
+    parts.drawer.classList.remove('is-open');
+    parts.drawer.setAttribute('aria-hidden', 'true');
+    if (parts.openBtn) {
+      parts.openBtn.setAttribute('aria-expanded', 'false');
+      parts.openBtn.focus();
+    }
+    document.body.style.overflow = '';
+  }
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeAllDropdowns(null);
-      if (drawer && drawer.classList.contains('is-open')) {
+      const parts = getDrawerParts();
+      if (parts.drawer && parts.drawer.classList.contains('is-open')) {
         closeDrawer();
       }
     }
   });
 
-  /* Mobile Drawer */
-  const openBtn = document.querySelector('.mobile-menu-toggle');
-  const closeBtn = document.querySelector('.mobile-drawer__close');
-  const drawer = document.getElementById('mobile-drawer');
-
-  function openDrawer() {
-    if (!drawer) return;
-    drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove('is-open');
-    drawer.setAttribute('aria-hidden', 'true');
-    if (openBtn) {
-      openBtn.setAttribute('aria-expanded', 'false');
-      openBtn.focus();
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.mobile-menu-toggle')) {
+      openDrawer();
+      return;
     }
-    document.body.style.overflow = '';
-  }
-
-  if (openBtn && drawer) {
-    openBtn.addEventListener('click', openDrawer);
-  }
-
-  if (closeBtn && drawer) {
-    closeBtn.addEventListener('click', closeDrawer);
-  }
-
-  if (drawer) {
-    drawer.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        drawer.classList.remove('is-open');
-        drawer.setAttribute('aria-hidden', 'true');
+    if (e.target.closest('.mobile-drawer__close')) {
+      closeDrawer();
+      return;
+    }
+    const drawerLink = e.target.closest('#mobile-drawer a');
+    if (drawerLink) {
+      const parts = getDrawerParts();
+      if (parts.drawer) {
+        parts.drawer.classList.remove('is-open');
+        parts.drawer.setAttribute('aria-hidden', 'true');
+        if (parts.openBtn) parts.openBtn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
-      });
-    });
-  }
+      }
+    }
+  });
 })();

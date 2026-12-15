@@ -7,14 +7,53 @@
 
   document.documentElement.classList.add('js-enabled');
 
+  /* 0. Load Canonical Header, Mobile Drawer & Footer From Home Page (index.html) */
+  const currentHeader = document.querySelector('header.site-header[data-section="header"]');
+  const currentDrawer = document.getElementById('mobile-drawer');
+  const currentFooter = document.querySelector('footer.site-footer[data-section="footer"]');
+  const pathName = (window.location.pathname || '').split('/').pop();
+  const isHomePage = !pathName || pathName === 'index.html';
+
+  if (!isHomePage && /^https?:$/.test(window.location.protocol) && (currentHeader || currentFooter)) {
+    fetch('index.html', { cache: 'no-cache' })
+      .then(function (res) {
+        return res.ok ? res.text() : null;
+      })
+      .then(function (html) {
+        if (!html) return;
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const homeHeader = doc.querySelector('header.site-header[data-section="header"]');
+        const homeDrawer = doc.getElementById('mobile-drawer');
+        const homeFooter = doc.querySelector('footer.site-footer[data-section="footer"]');
+
+        if (currentHeader && homeHeader) {
+          const newHeader = document.importNode(homeHeader, true);
+          currentHeader.replaceWith(newHeader);
+          onScroll();
+        }
+        if (currentDrawer && homeDrawer) {
+          currentDrawer.replaceWith(document.importNode(homeDrawer, true));
+        }
+        if (typeof window.syncActiveNavLinks === 'function') {
+          window.syncActiveNavLinks();
+        }
+        if (currentFooter && homeFooter) {
+          currentFooter.replaceWith(document.importNode(homeFooter, true));
+        }
+      })
+      .catch(function () {
+        // Keep identical static fallback header/footer if fetch is unavailable
+      });
+  }
+
   /* 1. Sticky Header Scroll State */
-  const header = document.querySelector('.site-header');
   const backToTop = document.querySelector('.back-to-top');
 
   function onScroll() {
     const y = window.scrollY || window.pageYOffset;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 24);
+    const activeHeader = document.querySelector('.site-header');
+    if (activeHeader) {
+      activeHeader.classList.toggle('is-scrolled', y > 24);
     }
     if (backToTop) {
       backToTop.classList.toggle('is-visible', y > 480);

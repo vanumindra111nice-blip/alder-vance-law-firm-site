@@ -14,8 +14,13 @@
 }
 
 @media (max-width: 1120px) {
+  .main-nav,
   .header-actions .header-phone {
     display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
   }
 
   .testimonial-page-grid {
@@ -40,6 +45,10 @@
   .footer-form-band__inner,
   .team-spotlight-layout {
     grid-template-columns: 1fr;
+  }
+
+  .sidebar-box {
+    position: static;
   }
 
   .why-bento-grid {
@@ -117,17 +126,14 @@
 }
 
 @media (max-width: 960px) {
-  .main-nav,
-  .header-actions .header-phone {
-    display: none;
-  }
-
-  .mobile-menu-toggle {
-    display: inline-flex;
-  }
-
   .team-featured {
     grid-template-columns: 1fr;
+  }
+
+  .team-featured__media {
+    max-width: 420px;
+    width: 100%;
+    margin-inline: auto;
   }
 
   .team-row {
@@ -205,18 +211,51 @@
     flex: 0 0 100%;
   }
 
+  .team-spotlight-card__media {
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .article-nav a {
+    justify-self: start !important;
+  }
+
+  .why-tile {
+    min-height: 240px;
+  }
+
   .footer-map-avenue-v,
   .footer-map-pin {
-    left: 20%;
+    left: 16%;
   }
 
   .footer-map-street--v {
-    left: calc(20% + 20px);
+    left: calc(16% + 20px);
+  }
+
+  .footer-map-pin {
+    max-width: calc(100% - 16px);
   }
 
   .footer-map-pin__label {
     font-size: 0.6875rem;
     padding: 0.25rem 0.5rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 640px) {
+  .practice-carousel {
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+
+  .practice-carousel-viewport {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
   }
 }
 
@@ -233,6 +272,21 @@
     grid-template-columns: 1fr;
   }
 
+  .cta-photo__actions {
+    gap: var(--space-sm);
+  }
+
+  .btn-chamfer-outline {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .blog-search {
+    min-width: 0;
+    width: 100%;
+  }
+
   .blog-bottom-controls {
     flex-wrap: nowrap;
     gap: 0.65rem;
@@ -243,9 +297,24 @@
     height: 40px;
   }
 
+  .testimonial-nav--under-img {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .testimonial-nav--under-img .icon-circle-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .testimonial-nav--under-img .testimonial-view-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8125rem;
+  }
+
   .practice-carousel-arrow {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 
   .blog-more-btn,
@@ -276,6 +345,51 @@
     border-top: 0;
   }
 
+  .team-roster-item {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    padding: 0.9rem 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .team-roster-item:hover,
+  .team-roster-item.is-active {
+    padding-left: 1rem;
+  }
+
+  .team-roster-item__thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .team-roster-item__name {
+    font-size: 1.125rem;
+  }
+
+  #faq .faq-trigger {
+    padding: 0.85rem 1rem;
+    gap: var(--space-sm);
+  }
+
+  .footer-form-aside,
+  .footer-form-card,
+  .contact-form-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .footer-form-card .btn-banner-unique,
+  .contact-form-card .btn-banner-unique {
+    width: 100%;
+  }
+
+  .footer-map-avenue-v,
+  .footer-map-pin {
+    left: 10%;
+  }
+
+  .footer-map-street--v {
+    left: calc(10% + 20px);
+  }
+
   .practice-row__trigger {
     grid-template-columns: 2.25rem 1fr auto;
     padding-inline: 0.25rem;
@@ -287,5 +401,42 @@
   .cta-photo__actions .btn-banner-outline-unique {
     width: 100%;
     justify-content: center;
+  }
+
+  .back-to-top {
+    right: 1rem;
+    bottom: 1rem;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-mark {
+    gap: 0.65rem;
+  }
+
+  .brand-mark__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-mark__name {
+    font-size: 1.1875rem;
+  }
+
+  .brand-mark__sub {
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+  }
+
+  .hero-editorial-banner__media-note {
+    top: 0.85rem;
+    right: 0.85rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .btn-chamfer-outline {
+    padding: 0.75rem 1.15rem;
   }
 }
