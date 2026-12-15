@@ -966,6 +966,7 @@
         <div class="testimonial-media-col reveal">
           <div class="testimonial-split__photo watermarked-media">
             <img
+              data-testimonial-image
               src="assets/images/testimonial-family.jpg"
               srcset="assets/images/testimonial-family-640.jpg 640w, assets/images/testimonial-family.jpg 1344w"
               sizes="(max-width: 1120px) 100vw, 40vw"
@@ -997,7 +998,12 @@
 
           <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
 
-          <blockquote class="testimonial-slide is-active">
+          <blockquote
+            class="testimonial-slide is-active"
+            data-image="assets/images/testimonial-family.jpg"
+            data-image-small="assets/images/testimonial-family-640.jpg"
+            data-image-alt="Smiling retired couple seated on a sunlit limestone garden terrace"
+          >
             <p class="testimonial-slide__quote">
               Alder &amp; Vance turned months of anxious postponement into three calm, structured conversations. Our children now know exactly where everything stands.
             </p>
@@ -1007,7 +1013,13 @@
             </footer>
           </blockquote>
 
-          <blockquote class="testimonial-slide" hidden>
+          <blockquote
+            class="testimonial-slide"
+            data-image="assets/images/practice-business.jpg"
+            data-image-small="assets/images/practice-business-640.jpg"
+            data-image-alt="Business succession planning documents arranged on a desk"
+            hidden
+          >
             <p class="testimonial-slide__quote">
               During our company&rsquo;s generational handover, their attorneys translated complex buy-sell provisions into plain English every partner could agree on.
             </p>
@@ -1017,7 +1029,13 @@
             </footer>
           </blockquote>
 
-          <blockquote class="testimonial-slide" hidden>
+          <blockquote
+            class="testimonial-slide"
+            data-image="assets/images/practice-estate.jpg"
+            data-image-small="assets/images/practice-estate-640.jpg"
+            data-image-alt="Estate planning documents arranged for a client meeting"
+            hidden
+          >
             <p class="testimonial-slide__quote">
               Stepping in as successor trustee after my father&rsquo;s passing felt overwhelming until Julian and his team walked me through every notice and accounting deadline.
             </p>

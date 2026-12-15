@@ -9,6 +9,7 @@
   if (!stage) return;
 
   const slides = Array.from(stage.querySelectorAll('.testimonial-slide'));
+  const image = stage.querySelector('[data-testimonial-image]');
   const dots = Array.from(stage.querySelectorAll('.testimonial-dot'));
   const prevBtn = stage.querySelector('[data-slide-prev]');
   const nextBtn = stage.querySelector('[data-slide-next]');
@@ -26,6 +27,13 @@
       slide.classList.toggle('is-active', active);
       slide.hidden = !active;
     });
+
+    if (image) {
+      const activeSlide = slides[currentIndex];
+      image.src = activeSlide.dataset.image;
+      image.srcset = activeSlide.dataset.imageSmall + ' 640w, ' + activeSlide.dataset.image + ' 1344w';
+      image.alt = activeSlide.dataset.imageAlt;
+    }
 
     dots.forEach(function (dot, idx) {
       const active = idx === currentIndex;
