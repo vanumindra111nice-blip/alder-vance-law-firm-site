@@ -1,0 +1,8 @@
+# Demonstration template robots.txt — Allow indexing only after replacing placeholder firm data and removing noindex meta tags
+User-agent: *
+Disallow: /
+
+# Production template (replace example.com with your domain):
+# User-agent: *
+# Allow: /
+# Sitemap: https://example.com/sitemap.xml

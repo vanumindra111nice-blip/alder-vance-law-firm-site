@@ -1,0 +1,137 @@
+/* ==========================================================================
+   ALDER & VANCE LLP — CENTRALIZED DESIGN SYSTEM (theme.css)
+   Update brand colors, typography, spacing, buttons, and watermark settings
+   here to customize every page and component across the entire site.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. GLOBAL BRAND & SEMANTIC COLORS (WCAG 2.2 AA Verified Pairs)
+     ------------------------------------------------------------------------ */
+  --color-primary: #24382F;          /* Deep Forest Pine */
+  --color-secondary: #41574C;        /* Muted Sage Slate */
+  --color-accent: #C7D3A8;           /* Soft Sage-Olive Accent */
+  --color-accent-deep: #A9B884;      /* Deeper Olive Hover */
+
+  --color-background: #FAF8F2;       /* Warm Alabaster Ivory */
+  --color-background-alt: #F0EDE3;   /* Soft Linen Parchment */
+  --color-background-dark: #1B2B23;  /* Deepest Evergreen */
+  --color-surface: #FFFFFF;          /* Crisp Card Surface */
+  --color-surface-sage: #354A40;     /* Elevated Sage Card Surface */
+
+  --color-text: #1F2E27;             /* Deep Pine Charcoal */
+  --color-text-muted: #52635A;       /* Muted Forest Gray */
+  --color-text-light: #FAF8F2;       /* Warm Ivory on Dark */
+  --color-text-light-muted: #D5DDD6; /* Soft Sage Mist on Dark */
+
+  --color-border: #D7D3C5;           /* Warm Parchment Rule */
+  --color-border-dark: rgba(250, 248, 242, 0.18);
+
+  --color-link: var(--color-primary);
+  --color-link-hover: var(--color-secondary);
+  --color-overlay: rgba(21, 34, 28, 0.78);
+  --color-focus: #7A9460;
+
+  --color-success: #2D5A3E;
+  --color-error: #8F2D2D;
+
+  /* ------------------------------------------------------------------------
+     2. GLOBAL TYPOGRAPHY
+     ------------------------------------------------------------------------ */
+  --font-primary: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-secondary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --font-heading: var(--font-primary);
+  --font-body: var(--font-secondary);
+  --font-navigation: var(--font-secondary);
+  --font-button: var(--font-secondary);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-h1: clamp(2.5rem, 4.3vw, 4.125rem);
+  --font-size-h1-inner: var(--font-size-h1);
+  --font-size-h2: clamp(1.875rem, 3vw, 2.75rem);
+  --font-size-h3: clamp(1.25rem, 1.65vw, 1.45rem);
+  --font-size-h4: clamp(1.125rem, 1.3vw, 1.25rem);
+  --font-size-h5: 1.0625rem;
+  --font-size-h6: 0.875rem;
+  --font-size-body: clamp(1rem, 1.04vw, 1.0625rem);
+  --font-size-small: 0.875rem;
+  --font-size-eyebrow: 0.75rem;
+
+  --line-height-heading: 1.14;
+  --line-height-body: 1.68;
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-body: 0em;
+  --letter-spacing-eyebrow: 0.14em;
+
+  /* ------------------------------------------------------------------------
+     3. GLOBAL SPACING & CONTAINER SYSTEM (8px Architectural Scale)
+     ------------------------------------------------------------------------ */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2.5rem;    /* 40px */
+  --space-xl: 4rem;      /* 64px */
+  --space-2xl: 5.5rem;   /* 88px */
+  --space-3xl: 7.5rem;   /* 120px */
+
+  --section-padding: clamp(4.5rem, 6.5vw, 6.5rem);
+  --section-padding-tablet: 4rem;
+  --section-padding-mobile: 3rem;
+
+  --container-width: 1320px;
+  --container-reading: 760px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+  --grid-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  --card-padding: clamp(1.5rem, 2.2vw, 2.25rem);
+  --heading-spacing: 1.25rem;
+  --paragraph-spacing: 1.25rem;
+
+  /* ------------------------------------------------------------------------
+     4. GLOBAL BUTTON TOKENS
+     ------------------------------------------------------------------------ */
+  --button-background: var(--color-accent);
+  --button-text: var(--color-background-dark);
+  --button-hover-background: var(--color-accent-deep);
+  --button-hover-text: var(--color-background-dark);
+
+  --button-secondary-background: transparent;
+  --button-secondary-text: var(--color-primary);
+
+  --button-dark-background: var(--color-primary);
+  --button-dark-text: var(--color-text-light);
+
+  --button-font-size: 0.9375rem;
+  --button-font-weight: var(--font-weight-medium);
+  --button-padding: 0.875rem 1.75rem;
+  --button-border-radius: 999px;
+  --button-border-width: 1px;
+  --button-min-height: 48px;
+
+  /* ------------------------------------------------------------------------
+     5. ADDITIONAL DESIGN TOKENS & WATERMARK CONTROLS
+     ------------------------------------------------------------------------ */
+  --border-radius-sm: 4px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 18px;
+  --border-radius-xl: 28px;
+
+  --shadow-sm: 0 2px 12px rgba(27, 43, 35, 0.05);
+  --shadow-md: 0 14px 34px rgba(27, 43, 35, 0.08);
+  --shadow-lg: 0 24px 56px rgba(27, 43, 35, 0.14);
+
+  --header-height: 82px;
+  --transition-speed: 0.32s;
+  --transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --overlay-opacity: 0.80;
+
+  /* Centralized Placeholder Image Watermark Toggle */
+  --watermark-display: none;
+  --watermark-opacity: 0.32;
+}
